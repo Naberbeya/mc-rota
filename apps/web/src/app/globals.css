@@ -1,0 +1,788 @@
+:root {
+  --bg: #eef1f4;
+  --card: #ffffff;
+  --text: #1d2329;
+  --muted: #69737d;
+  --line: #dde2e7;
+  --green: #2fa34a;
+  --green-d: #24873b;
+  --red: #d9443b;
+  --red-d: #b8352d;
+  --yellow: #e3a019;
+  --blue: #2b7de9;
+  --side: #1f2a33;
+  --radius: 10px;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--blue);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+code {
+  font-family: var(--mono);
+}
+
+/* --- Üst çubuk --------------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  height: 60px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background: linear-gradient(#5fbf3a 0 38%, #8b5a3c 38% 100%);
+}
+
+.topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.topbar nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.topbar nav a[aria-current="page"] {
+  color: var(--green);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+/* --- Ortak --------------------------------------------------------------------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.card.narrow {
+  max-width: 440px;
+  margin: 40px auto;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 13px;
+}
+
+.bad {
+  color: var(--red);
+}
+
+.good {
+  color: var(--green);
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.row > input {
+  flex: 1;
+  min-width: 180px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+label small {
+  font-weight: 400;
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+
+/* Onay kutusu ve metni yan yana. */
+label.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+}
+
+label.check input {
+  flex: none;
+  margin-top: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #2fa34a55;
+  outline-offset: 1px;
+}
+
+.button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text);
+  background: #eef1f4;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button.primary {
+  background: var(--green);
+  color: #fff;
+}
+
+.button.danger {
+  background: var(--red);
+  color: #fff;
+}
+
+.button.ghost-danger {
+  background: none;
+  color: var(--red);
+}
+
+.button.block {
+  width: 100%;
+}
+
+.link {
+  font: inherit;
+  background: none;
+  border: 0;
+  color: var(--blue);
+  cursor: pointer;
+  padding: 0;
+  font-weight: 600;
+}
+
+.notice {
+  border-radius: 8px;
+  background: #fff6e0;
+  color: #7a5408;
+  padding: 12px 14px;
+  margin: 14px 0;
+}
+
+.notice.info {
+  background: #e8f1fd;
+  color: #1c4f94;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.list li:last-child {
+  border-bottom: 0;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef1f4;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b7bec5;
+  margin-right: 6px;
+}
+
+.dot.on {
+  background: var(--green);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.holder {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 12px;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  font: inherit;
+  font-weight: 600;
+  flex: 1;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  padding: 10px;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--text);
+  border-color: var(--green);
+}
+
+/* --- Giriş sayfası (vitrin) --------------------------------------------------------- */
+
+.hero {
+  text-align: center;
+  max-width: 720px;
+  margin: 40px auto 32px;
+}
+
+.hero h1 {
+  font-size: 44px;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.hero .button {
+  font-size: 19px;
+  padding: 14px 34px;
+  margin-top: 12px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.features .card h3 {
+  font-size: 18px;
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* --- Sunucu listesi --------------------------------------------------------------- */
+
+.servers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.server-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.server-card:hover {
+  border-color: var(--green);
+}
+
+.server-card h3 {
+  margin-bottom: 8px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--red);
+}
+
+.status-pill.starting,
+.status-pill.stopping {
+  background: var(--yellow);
+}
+
+.status-pill.running {
+  background: var(--green);
+}
+
+/* --- Sunucu sayfası --------------------------------------------------------------- */
+
+.server-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.sidebar {
+  background: var(--side);
+  border-radius: var(--radius);
+  padding: 10px;
+  position: sticky;
+  top: 16px;
+}
+
+.sidebar .server-name {
+  color: #fff;
+  font-weight: 800;
+  padding: 10px 12px 14px;
+  word-break: break-word;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c9d3dc;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.sidebar a:hover {
+  background: #ffffff12;
+}
+
+.sidebar a[aria-current="page"] {
+  background: var(--green);
+  color: #fff;
+}
+
+.sidebar .back {
+  color: #8d9aa6;
+  font-size: 14px;
+}
+
+.status-card {
+  text-align: center;
+  padding: 36px 24px;
+}
+
+.big-status {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 14px 0 6px;
+}
+
+.big-status.offline {
+  color: var(--red);
+}
+
+.big-status.starting,
+.big-status.stopping {
+  color: var(--yellow);
+}
+
+.big-status.running {
+  color: var(--green);
+}
+
+.address-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #eef1f4;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  max-width: 100%;
+  word-break: break-all;
+}
+
+.big-button {
+  font: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  border: 0;
+  border-radius: 12px;
+  padding: 18px 64px;
+  margin-top: 22px;
+  cursor: pointer;
+  color: #fff;
+  background: var(--green);
+  box-shadow: 0 4px 0 var(--green-d);
+}
+
+.big-button.stop {
+  background: var(--red);
+  box-shadow: 0 4px 0 var(--red-d);
+}
+
+.big-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.big-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.facts div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 4px 0 0;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #ffffff66;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.log {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.45;
+  background: #11161b;
+  color: #d8dee4;
+  border-radius: 8px;
+  padding: 12px;
+  height: 420px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+.console-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.console-input input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+}
+
+/* --- Bilgisayar kurulumu ------------------------------------------------------------- */
+
+.steps-list {
+  counter-reset: s;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.steps-list li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.steps-list li::before {
+  counter-increment: s;
+  content: counter(s);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+}
+
+.steps-list li.done::before {
+  content: "✓";
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #0b111680;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.dialog {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 26px;
+  width: min(520px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+
+@media (max-width: 760px) {
+  main {
+    padding: 16px 12px 48px;
+  }
+
+  .topbar {
+    padding: 0 14px;
+  }
+
+  .topbar nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .brand-text {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .server-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .sidebar .server-name,
+  .sidebar .back {
+    display: none;
+  }
+
+  .sidebar a {
+    white-space: nowrap;
+    padding: 8px 12px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .big-button {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .table .hide-sm {
+    display: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.server-layout > div {
+  min-width: 0;
+}
+
+.password {
+  position: relative;
+  display: block;
+}
+
+.password input {
+  width: 100%;
+  padding-right: 72px;
+}
+
+.password .link {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+}
+
+.stack input:not([type="checkbox"]) {
+  width: 100%;
+}
+
+.center {
+  text-align: center;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field > label {
+  display: block;
+}

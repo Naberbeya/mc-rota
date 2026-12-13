@@ -1,0 +1,26 @@
+{
+  "name": "@mc-rota/tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run && playwright test"
+  },
+  "dependencies": {
+    "@mc-rota/shared": "workspace:*",
+    "@supabase/supabase-js": "^2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24",
+    "@types/pg": "^8.23.1",
+    "eslint": "^9",
+    "jszip": "^3.10.2",
+    "pg": "^8.23.1",
+    "typescript": "^5",
+    "typescript-eslint": "^8",
+    "vitest": "^3"
+  }
+}

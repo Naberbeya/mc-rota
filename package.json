@@ -1,0 +1,20 @@
+{
+  "name": "mc-rota",
+  "private": true,
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "dev": "pnpm --filter web dev",
+    "lint": "pnpm -r lint && pnpm agent:lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test && pnpm agent:test",
+    "agent:lint": "cd apps/agent && test -z \"$(gofmt -l .)\" && go vet ./...",
+    "agent:test": "cd apps/agent && go test ./...",
+    "agent:build": "cd apps/agent && go build -o ../../dist/mcrota-agent ./cmd/mcrota-agent"
+  },
+  "devDependencies": {
+    "supabase": "^2"
+  }
+}
